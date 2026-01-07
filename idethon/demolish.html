@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="demolish.css">
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Registration Form for  demolishment</h2>
+        <form action="#" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address</label>
+                <textarea id="address" name="address" placeholder="Enter your address" rows="4" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="aadhaar">Aadhaar Number</label>
+                <input type="text" id="aadhaar" name="aadhaar" placeholder="Enter your Aadhaar number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="survey">Survey Number</label>
+                <input type="text" id="survey" name="survey" placeholder="Enter your survey number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="plan">Plan (PDF file)</label>
+                <input type="file" id="plan" name="plan" accept=".pdf" required>
+            </div>
+
+            <div class="form-group">
+                <label for="site-image">Site Structure Image</label>
+                <input type="file" id="site-image" name="site-image" accept="image/*" required>
+            </div>
+
+            <div class="form-group">
+                <label for="amount">Amount Range for Demolition</label>
+                <input type="range" id="amount" name="amount" min="10000" max="100000" step="1000" value="10000">
+                <span id="amount-value">₹10000</span>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        // Update amount range value dynamically
+        const amountRange = document.getElementById('amount');
+        const amountValue = document.getElementById('amount-value');
+        amountRange.addEventListener('input', function() {
+            amountValue.textContent = `₹${amountRange.value}`;
+        });
+    </script>
+</body>
+</html>
